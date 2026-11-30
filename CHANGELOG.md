@@ -8,6 +8,29 @@
 You should also include the user name that made the change.
 -->
 
+## 12.119.2-fix.7.15 (2026/11/30)
+### Improvements
+- 配列カラムでGINインデックスが使えるようなクエリに変更 @yszkst @u1-liquid @atsu1125
+  - note.fileIdsへのGINインデックス作成のマイグレーションは長時間ロックかかるためコミットに含めていません
+- 特定の条件下でドライブのファイル一覧がタイムアウトして開けない問題を修正 @kakkokari-gtyih @atsu1125
+
+### Bugfixes
+- zip処理にslaccではなくunzipperを使うように戻す @atsu1125
+- vacuumの権限を管理者のみにしてFULLオプションは実行しないように @atsu1125
+- メールのHTMLエスケープ対応 @atsu1125
+- users/get-frequently-replied-usersにてノートの公開範囲を考慮するように @mei23 @atsu1125
+- 不可視ノートへの投票とリアクション一覧を修正 @atsu1125
+- isVisibleForMeにリレーションは必要ない @anatawa12 @atsu1125
+- deleteAccountの権限を管理者のみに合わせる @atsu1125
+- zip取り込みを管理者のみ @atsu1125
+- update-remote-userにレートリミットを追加 @atsu1125
+- SQLエスケープを強化 @mei23 @atsu1125
+- Streamingの購読数制限 @atsu1125
+- ノート検索と翻訳は認証必要 @atsu1125
+- リレー宛フォローの認否アクティビティのActorを確認する @atsu1125
+- プッシュ通知のエンドポイントのチェックを強化 @atsu1125
+- ハッシュタグの正規化を修正 @atsu1125
+
 ## 12.119.2-fix.7.14 (2026/08/25)
 ### Improvements
 - もともとセンシティブではないと連合されていたファイルがセンシティブとして連合された場合にセンシティブとしてそのファイルを扱うように @anatawa12 @atsu1125
