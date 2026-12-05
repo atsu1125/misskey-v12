@@ -89,7 +89,7 @@ export async function pushNotification<T extends keyof pushNotificationsTypes>(u
 			//swLogger.info(err.headers);
 			//swLogger.info(err.body);
 
-			if (err.statusCode === 410) {
+			if (err.statusCode === 410 || err.statusCode === 404) {
 				SwSubscriptions.delete({
 					userId: userId,
 					endpoint: subscription.endpoint,
