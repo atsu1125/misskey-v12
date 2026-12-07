@@ -15,7 +15,7 @@ import { apLogger } from '../logger.js';
 import { DriveFile } from '@/models/entities/drive-file.js';
 import { deliverQuestionUpdate } from '@/services/note/polls/update.js';
 import { extractDbHost, toPuny, isSelfOrigin } from '@/misc/convert-host.js';
-import { Emojis, Polls, MessagingMessages } from '@/models/index.js';
+import { Emojis, Polls, MessagingMessages, Notes } from '@/models/index.js';
 import { Note } from '@/models/entities/note.js';
 import { IObject, getOneApId, getApId, getOneApHrefNullable, validPost, IPost, isEmoji, getApType } from '../type.js';
 import { Emoji } from '@/models/entities/emoji.js';
@@ -181,10 +181,16 @@ export async function createNote(value: string | IObject, resolver?: Resolver, s
 
 	// リプライ
 	const reply: Note | null = note.inReplyTo
-		? await resolveNote(note.inReplyTo, resolver).then(x => {
+		? await resolveNote(note.inReplyTo, resolver).then(async x => {
 			if (x == null) {
 				logger.warn(`Specified inReplyTo, but nout found`);
 				throw new Error('inReplyTo not found');
+			// ローカルのリプライ先(および投票先)をactorが閲覧できない場合は存在しないものとして扱う
+			// (localOnlyのノートはリモートユーザーからは参照できない)
+			// リモートのノートの公開範囲は配送元サーバーが判断するため、ここではチェックしない
+			} else if (x.userHost === null && (x.localOnly || !(await Notes.isVisibleForMe(x, actor.id)))) {
+				logger.warn('Specified inReplyTo, but not visible to the actor');
+				throw new StatusError('inReplyTo not found', 404, 'inReplyTo not found');
 			} else {
 				return x;
 			}
@@ -218,16 +224,9 @@ export async function createNote(value: string | IObject, resolver?: Resolver, s
 			if (typeof uri !== 'string' || !uri.match(/^https?:/)) return { status: 'permerror' };
 			try {
 				const res = await resolveNote(uri);
-				if (res) {
-					return {
-						status: 'ok',
-						res,
-					};
-				} else {
-					return {
-						status: 'permerror',
-					};
-				}
+				if (res == null) return { status: 'permerror' };
+				if (res.userHost === null && res.localOnly) return { status: 'permerror' };
+				return { status: 'ok', res };
 			} catch (e) {
 				return {
 					status: (e instanceof StatusError && e.isClientError) ? 'permerror' : 'temperror',
