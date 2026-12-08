@@ -8,6 +8,15 @@
 You should also include the user name that made the change.
 -->
 
+## 12.119.2-fix.7.16 (2026/12/08)
+### Bugfixes
+- WebPushで404が返ってきた場合にも購読削除する @p1gp1g
+- ブロックされているユーザーがチャットグループに招待できないようにする @atsu1125
+- Streamingの購読数制限 @atsu1125
+- `Clear-Site-Data`headerの送出条件を修正 @atsu1125
+- リモート絵文字管理画面でプロキシを通すように @atsu1125
+- 不可視ノートへのAPからのリプライ・引用の修正 @atsu1125
+
 ## 12.119.2-fix.7.15 (2026/11/30)
 ### Improvements
 - 配列カラムでGINインデックスが使えるようなクエリに変更 @yszkst @u1-liquid @atsu1125
