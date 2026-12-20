@@ -23,8 +23,7 @@ export function generateVisibilityQuery(q: SelectQueryBuilder<any>, me?: { id: U
 			// または 自分自身
 			.orWhere('note.userId = :meId')
 			// または 自分宛て
-			.orWhere(':meId = ANY(note.visibleUserIds)')
-			.orWhere(':meId = ANY(note.mentions)')
+			.orWhere(':meIdAsList <@ note.visibleUserIds')
 			.orWhere(new Brackets(qb => { qb
 				// または フォロワー宛ての投稿であり、
 				.where(`note.visibility = 'followers'`)
@@ -32,11 +31,13 @@ export function generateVisibilityQuery(q: SelectQueryBuilder<any>, me?: { id: U
 					// 自分がフォロワーである
 					.where(`note.userId IN (${ followingQuery.getQuery() })`)
 					// または 自分の投稿へのリプライ
-					.orWhere('note.replyUserId = :meId');
+					.orWhere('note.replyUserId = :meId')
+					// または 自分へのメンション (specified の場合はメンションされていても visibleUserIds に含まれていなければ見れない)
+					.orWhere(':meIdAsList <@ note.mentions');
 				}));
 			}));
 		}));
 
-		q.setParameters({ meId: me.id });
+		q.setParameters({ meId: me.id, meIdAsList: [me.id] });
 	}
 }
