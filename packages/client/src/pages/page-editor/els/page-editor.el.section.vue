@@ -60,6 +60,9 @@ async function add() {
 }
 
 onMounted(() => {
+	if (props.value.children == null) {
+		props.value.children = [];
+	}
 	if (props.value.title == null) {
 		rename();
 	}
