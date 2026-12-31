@@ -6,13 +6,11 @@
 		<button class="_button" @click="rename()">
 			<i class="fas fa-pencil-alt"></i>
 		</button>
-		<button class="_button" @click="add()">
-			<i class="fas fa-plus"></i>
-		</button>
 	</template>
 
 	<section class="ilrvjyvi">
 		<XBlocks v-model="value.children" class="children" :hpml="hpml"/>
+		<MkButton rounded class="add" @click="add()"><i class="fas fa-plus"></i></MkButton>
 	</section>
 </XContainer>
 </template>
@@ -24,6 +22,7 @@ import { v4 as uuid } from 'uuid';
 import XContainer from '../page-editor.container.vue';
 import * as os from '@/os';
 import { i18n } from '@/i18n';
+import MkButton from '@/components/MkButton.vue';
 
 const XBlocks = defineAsyncComponent(() => import('../page-editor.blocks.vue'));
 
@@ -72,7 +71,15 @@ onMounted(() => {
 <style lang="scss" scoped>
 .ilrvjyvi {
 	> .children {
-		padding: 16px;
+		margin: 16px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	> .add {
+		margin: 16px auto;
 	}
 }
 </style>
