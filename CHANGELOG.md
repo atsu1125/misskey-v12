@@ -8,6 +8,13 @@
 You should also include the user name that made the change.
 -->
 
+## 12.119.2-fix.7.17 (2026/12/31)
+### Bugfixes
+- 自分へのメンションの公開範囲設定クエリを修正 @atsu1125
+- LD signatureの正規化の時間制限を設定 @atsu1125
+- ページブロック数の上限を設定 @atsu1125
+- ページエディタでセクション内のコンテンツを追加・移動できないのを修正 @atsu1125
+
 ## 12.119.2-fix.7.16 (2026/12/08)
 ### Bugfixes
 - WebPushで404が返ってきた場合にも購読削除する @p1gp1g
