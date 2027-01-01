@@ -73,7 +73,7 @@ export class LdSignature {
 			toBeSigned = await this.createVerifyData(data, signature, signal);
 		} catch (error) {
 			if (signal.aborted) {
-				throw new LdSignatureCanonicalizationTimeoutError();
+				throw new JsonLdCanonicalizationTimeoutError();
 			}
 			throw error;
 		}
